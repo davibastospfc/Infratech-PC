@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CHATBOT IT PC</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Barlow:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 760px;
+      padding: 28px 24px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .logo-box {
+      width: 44px; height: 44px;
+      border: 1.5px solid #00d4ff;
+      border-radius: 10px;
+      background: #00d4ff15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box svg { width: 24px; height: 24px; }
+
+    .header-text h1 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      color: #00d4ff;
+      letter-spacing: 0.05em;
+    }
+
+    .header-text p {
+      font-size: 13px;
+      color: #7d8590;
+      margin-top: 2px;
+    }
+
+    .status {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #7d8590;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #3fb950; }
+  </style>
+
+  <style> /* continuação — cole junto com o style acima */
+
+    .chat {
+      width: 100%;
+      max-width: 760px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex: 1;
+    }
+
+    .msg { display: flex; gap: 12px; }
+    .msg.user { flex-direction: row-reverse; }
+
+    .avatar {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .avatar.bot  { background: #00d4ff15; border: 1px solid #00d4ff; color: #00d4ff; }
+    .avatar.user { background: #1f6feb22; border: 1px solid #1f6feb; color: #79c0ff; }
+
+    .bubble {
+      max-width: 72%;
+      padding: 12px 16px;
+      font-size: 15px;
+      line-height: 1.65;
+      border-radius: 12px;
+    }
+
+    .msg.bot  .bubble { background: #161b22; border: 1px solid #21262d; border-top-left-radius: 3px; }
+    .msg.user .bubble { background: #1f6feb; border-top-right-radius: 3px; color: #fff; }
+
+    .input-area {
+      width: 100%;
+      max-width: 760px;
+      padding: 0 24px 32px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .input-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #e6edf3;
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+    }
+
+    .input-box input::placeholder { color: #7d8590; }
+
+    .send-btn {
+      width: 34px; height: 34px;
+      background: #00d4ff;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .send-btn svg { width: 15px; height: 15px; }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+        <path d="M7 8l3 3-3 3M13 14h4"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>INFRATECH PC</h1>
+      <p>Assistente Rápido para problemas de PC e Notebook</p>
+    </div>
+    <div class="status">
+      <span class="dot"></span> online
+    </div>
+  </header>
+
+  <div class="chat" id="chat">
+
+    <div class="msg bot">
+      <div class="avatar bot">IT</div>
+      <div class="bubble">
+        Olá! eu sou o assistente da INFRATECH PC. Me conte o problema do seu computador ou notebook que irei te ajudar a identificar a causa:
+      </div>
+    </div>
+
+  </div>
+
+  <div class="input-area">
+    <div class="input-box">
+      <input type="text" placeholder="Descreva o problema do seu PC ou notebook..."/>
+      <button class="send-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d1117" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+<script>
+  const chat = document.getElementById('chat');
+  const input = document.querySelector('.input-box input');
+  const btn = document.querySelector('.send-btn');
+
+  function addMessage(text, type) {
+    const msg = document.createElement('div');
+    msg.className = `msg ${type}`;
+
+    const avatar = document.createElement('div');
+    avatar.className = `avatar ${type}`;
+    avatar.textContent = type === 'bot' ? 'IT' : 'EU';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+
+    msg.appendChild(avatar);
+    msg.appendChild(bubble);
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, 'user');
+    input.value = '';
+
+    addMessage('Digitando...', 'bot');
+
+    try {
+      const response = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+
+      const data = await response.json();
+      const msgs = chat.querySelectorAll('.msg.bot');
+      msgs[msgs.length - 1].querySelector('.bubble').textContent = data.reply;
+
+    } catch (error) {
+      const msgs = chat.querySelectorAll('.msg.bot');
+      msgs[msgs.length - 1].querySelector('.bubble').textContent = 'Erro ao conectar com o servidor.';
+    }
+  }
+
+  btn.addEventListener('click', sendMessage);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+</body>
+</html>
