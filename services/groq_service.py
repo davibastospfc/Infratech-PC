@@ -1,6 +1,10 @@
+import os
 from groq import Groq
+from dotenv import load_dotenv
 
-client = Groq(api_key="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")
+load_dotenv()
+
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 SYSTEM_PROMPT = """Você é o assistente técnico da INFRATECH PC.
 Seu papel é ajudar usuários a identificar problemas e defeitos em computadores e notebooks.
